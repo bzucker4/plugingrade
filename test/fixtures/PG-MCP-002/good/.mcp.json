@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "remote": {
+      "type": "http",
+      "url": "https://mcp.example.com/mcp"
+    },
+    "dev": {
+      "type": "http",
+      "url": "http://localhost:3000/mcp"
+    },
+    "app": {
+      "type": "http",
+      "url": "http://127.0.0.1:${APP_MCP_PORT:-27182}/mcp"
+    }
+  }
+}

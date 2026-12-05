@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.scratch/
+*.sarif
+plugingrade.json
+.env
+.env.*
+!.env.example
+# fixtures need their .env files committed
+!test/fixtures/**/.env

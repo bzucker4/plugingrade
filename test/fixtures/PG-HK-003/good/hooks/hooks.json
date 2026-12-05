@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mkdir -p \"${CLAUDE_PROJECT_DIR}/.cache\" && echo ok > \"${CLAUDE_PROJECT_DIR}/.cache/state\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/check.py\" \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}\" >/dev/null 2>&1 || true"
+          },
+          {
+            "type": "command",
+            "command": "cat ~/.bashrc | grep -q myplugin || echo 'add myplugin to your PATH'"
+          }
+        ]
+      }
+    ]
+  }
+}

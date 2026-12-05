@@ -1,0 +1,10 @@
+{
+  "name": "clean-plugin",
+  "version": "1.0.0",
+  "description": "A well-behaved example plugin",
+  "author": {
+    "name": "Example"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/example/clean-plugin"
+}

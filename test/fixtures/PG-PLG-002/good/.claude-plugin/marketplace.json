@@ -1,0 +1,20 @@
+{
+  "name": "demo-marketplace",
+  "owner": {
+    "name": "Example"
+  },
+  "plugins": [
+    {
+      "name": "demo",
+      "source": {
+        "source": "github",
+        "repo": "example/demo",
+        "ref": "v1.2.0"
+      }
+    },
+    {
+      "name": "local",
+      "source": "./plugins/local"
+    }
+  ]
+}

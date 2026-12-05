@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2025.8.21",
+        "."
+      ]
+    },
+    "git": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-git==0.6.2"
+      ]
+    },
+    "local": {
+      "command": "node",
+      "args": [
+        "./server.js"
+      ]
+    }
+  }
+}

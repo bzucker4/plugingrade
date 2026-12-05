@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "api": {
+      "command": "node",
+      "args": [
+        "server.js"
+      ],
+      "env": {
+        "API_TOKEN": "a8f3k2m9q1z7x4c6"
+      }
+    },
+    "remote": {
+      "type": "http",
+      "url": "https://mcp.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer a8f3k2m9q1z7x4c6"
+      }
+    }
+  }
+}

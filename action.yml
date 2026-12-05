@@ -1,0 +1,76 @@
+name: PluginGrade
+description: Security grade for a Claude Code plugin, skill or marketplace repo.
+author: Atlas Creative
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  path:
+    description: Folder to scan.
+    default: "."
+  fail-on:
+    description: Fail the step if any finding is at or above this level (critical, high, medium, low, none).
+    default: high
+  sarif:
+    description: Upload findings to GitHub code scanning (needs `security-events: write`).
+    default: "false"
+  badge:
+    description: Optional path to write a shields.io endpoint badge JSON file.
+    default: ""
+
+outputs:
+  grade:
+    description: The letter grade, A to F.
+    value: ${{ steps.scan.outputs.grade }}
+  points:
+    description: The score out of 100.
+    value: ${{ steps.scan.outputs.points }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    - name: Build PluginGrade
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --no-audit --no-fund && npm run build
+
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        PG_PATH: ${{ inputs.path }}
+        PG_FAIL_ON: ${{ inputs.fail-on }}
+        PG_SARIF: ${{ inputs.sarif }}
+        PG_BADGE: ${{ inputs.badge }}
+      run: |
+        report="$RUNNER_TEMP/plugingrade.json"
+        args=(scan "$PG_PATH" --fail-on "$PG_FAIL_ON" --json "$report")
+        if [ "$PG_SARIF" = "true" ]; then args+=(--sarif "$RUNNER_TEMP/plugingrade.sarif"); fi
+        if [ -n "$PG_BADGE" ]; then args+=(--badge "$PG_BADGE"); fi
+        set +e
+        node "$GITHUB_ACTION_PATH/dist/src/cli.js" "${args[@]}"
+        code=$?
+        set -e
+        if [ -f "$report" ]; then
+          node -e 'const s = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).score; console.log(`grade=${s.grade}\npoints=${s.points}`)' "$report" >> "$GITHUB_OUTPUT"
+        fi
+        echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+
+    - name: Upload SARIF
+      if: ${{ always() && inputs.sarif == 'true' && steps.scan.outputs.exit_code != '2' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ runner.temp }}/plugingrade.sarif
+        category: plugingrade
+
+    - name: Apply fail-on
+      if: ${{ steps.scan.outputs.exit_code != '0' }}
+      shell: bash
+      env:
+        PG_EXIT: ${{ steps.scan.outputs.exit_code }}
+      run: exit "$PG_EXIT"
