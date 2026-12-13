@@ -3,6 +3,7 @@
 [![CI](https://github.com/bzucker4/plugingrade/actions/workflows/ci.yml/badge.svg)](https://github.com/bzucker4/plugingrade/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/plugingrade)](https://www.npmjs.com/package/plugingrade)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa)](https://github.com/sponsors/bzucker4)
 
 Security grades for Claude Code plugins, skills and marketplaces.
 
