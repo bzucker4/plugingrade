@@ -5,11 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa)](https://github.com/sponsors/bzucker4)
 
-Security grades for Claude Code plugins, skills and marketplaces.
+Review a Claude Code plugin before you install it. PluginGrade scans hooks, skills, subagents, permissions, MCP configurations, and committed secrets. It gives the project an A–F grade and points to the files behind each finding.
 
-A plugin's hooks run shell commands on your machine, and its skills and agents are instructions the model
-follows. PluginGrade reads a plugin repo and grades it from A to F before you install it or publish it.
-It checks hooks, skills, subagents, permission settings, MCP server configs and committed secrets.
+**Start with a local checkout.** Run the [quick start](#quick-start) from the plugin directory. If a startup hook downloads and runs a script, inspect that hook before enabling the plugin. [See the limits of the scan](#what-it-doesnt-do).
 
 - **Static and deterministic.** It never runs the code it checks, never calls a server, and gives the same
   grade for the same files.
