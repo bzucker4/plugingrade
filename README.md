@@ -34,6 +34,12 @@ PluginGrade 0.1.0  scanned 2 files in /home/me/my-plugin
 Grade: F (45/100)  1 critical, 1 high
 ```
 
+**What caused the F grade?**
+
+![Example for PluginGrade. Startup hook, Critical. Unpinned MCP version, High. Example score, 45 / 100.](docs/atlas-example.png)
+
+Review `hooks/hooks.json` first. The sample startup hook downloads and executes a script when the session begins.
+
 ## What it checks
 
 17 rules in six groups. Each one links to a page with the risk, an example and the fix.
@@ -170,3 +176,7 @@ security problem in PluginGrade itself, see [SECURITY.md](SECURITY.md).
 ## License
 
 [MIT](LICENSE)
+
+## Support maintenance
+
+[Sponsor Atlas Creative](https://github.com/sponsors/bzucker4) to help maintain detection rules and add regression tests for false positives.
