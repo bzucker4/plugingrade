@@ -165,8 +165,7 @@ known problems were found. It doesn't prove a plugin is safe.
 
 ## Coming next
 
-A public index at for PluginGrade that grades every public Claude Code plugin
-weekly, so you can check a grade before you install anything.
+I plan to publish a weekly index of Claude Code plugin grades so you can review a plugin before installing it.
 
 ## Contributing
 
